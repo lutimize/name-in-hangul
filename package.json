@@ -1,0 +1,10 @@
+{
+  "name": "name-in-hangul",
+  "private": true,
+  "type": "module",
+  "description": "Your name in Hangul: type a name, watch it typed on a Korean keyboard, learn each block, save a card.",
+  "scripts": {
+    "test": "node --test tests/translit.test.mjs"
+  },
+  "license": "MIT"
+}

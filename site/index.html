@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your name in Hangul</title>
+  <meta name="description" content="Type your name and watch it typed on a Korean keyboard, block by block. Learn how Hangul works from your own name, hear it, and save a card.">
+  <meta name="theme-color" content="#2340D6">
+  <meta property="og:title" content="Your name in Hangul">
+  <meta property="og:description" content="Watch your name typed in Korean, one key at a time.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Korean faces are too large to self-host whole; Google Fonts serves them in unicode-range slices. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@500;700;800&family=Nanum+Brush+Script&family=Nanum+Myeongjo:wght@800&family=Schibsted+Grotesk:wght@400..800&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="mark" href="./" aria-label="Your name in Hangul, home"><span class="mark-cap" aria-hidden="true">한</span><span>Name in Hangul</span></a>
+    <a class="top-link" href="#how">How it works</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="intro-text">
+        <h1>Your name, typed in Korean.</h1>
+        <p class="lede">Type it the way you say it. Watch every key land, learn each block, keep the card.</p>
+      </div>
+
+      <form class="write" id="write" autocomplete="off">
+        <label for="name">Your name</label>
+        <div class="write-row">
+          <input id="name" name="name" type="text" maxlength="40" spellcheck="false" autocapitalize="words" enterkeyhint="go" placeholder="e.g. Priya Sharma" aria-describedby="name-help">
+          <button class="btn btn-primary" type="submit" id="go"><i class="ph-bold ph-keyboard" aria-hidden="true"></i><span>Write it</span></button>
+        </div>
+        <p class="help" id="name-help">Latin letters only. Spelling follows sound, so write it how it is said.</p>
+        <div class="tries" aria-label="Try a name">
+          <span>Try</span>
+          <button type="button" class="chip" data-name="Priya">Priya</button>
+          <button type="button" class="chip" data-name="Aarav">Aarav</button>
+          <button type="button" class="chip" data-name="Ananya">Ananya</button>
+          <button type="button" class="chip" data-name="Krishna">Krishna</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="play">
+    <section class="stage" id="stage" aria-live="polite">
+      <div class="stage-hangul" id="hangul" lang="ko">이름</div>
+      <p class="stage-sound" id="sound"><span class="stage-latin">이름 means name.</span> Yours goes here.</p>
+      <div class="stage-actions">
+        <button class="btn btn-on-field" type="button" id="hear" disabled><i class="ph-bold ph-speaker-high" aria-hidden="true"></i><span>Hear it</span></button>
+        <button class="btn btn-on-field btn-icon" type="button" id="replay" disabled aria-label="Type it again"><i class="ph-bold ph-arrow-counter-clockwise" aria-hidden="true"></i></button>
+      </div>
+      <p class="stage-note" id="voice-note" hidden></p>
+    </section>
+
+    <section class="keys-wrap" aria-label="Korean two-set keyboard">
+      <div class="keys" id="keys"></div>
+      <p class="keys-caption" id="keys-caption">The standard Korean keyboard. Consonants on the left, vowels on the right.</p>
+    </section>
+    </div>
+
+    <section class="how" id="how">
+      <h2>How your name is built</h2>
+      <p class="how-lede">Each block is one syllable. It starts with a consonant, the vowel sits beside it or below it, and some blocks close with a final consonant underneath.</p>
+      <ol class="blocks" id="blocks">
+        <li class="block block-empty">Write a name above and its blocks appear here, one by one.</li>
+      </ol>
+      <p class="spell-note">Korean writes foreign names by sound, so two people can spell the same name differently. Not quite right? Type it closer to how you say it, like <em>Shreeya</em> or <em>Arnav</em>.</p>
+    </section>
+
+    <section class="card-sec" id="card">
+      <h2>Keep your card</h2>
+      <div class="card-grid">
+        <div class="card-preview">
+          <canvas id="card-canvas" width="1080" height="1920" aria-label="Your Hangul name card"></canvas>
+        </div>
+        <div class="card-controls">
+          <fieldset class="styles">
+            <legend>Lettering</legend>
+            <label class="style-opt"><input type="radio" name="style" value="bold" checked><span class="style-sample s-bold" lang="ko">한글</span><span class="style-name">Bold</span></label>
+            <label class="style-opt"><input type="radio" name="style" value="brush"><span class="style-sample s-brush" lang="ko">한글</span><span class="style-name">Brush</span></label>
+            <label class="style-opt"><input type="radio" name="style" value="classic"><span class="style-sample s-classic" lang="ko">한글</span><span class="style-name">Classic</span></label>
+          </fieldset>
+          <div class="card-actions">
+            <button class="btn btn-primary" type="button" id="save" disabled><i class="ph-bold ph-download-simple" aria-hidden="true"></i><span>Save card</span></button>
+            <button class="btn btn-quiet" type="button" id="share" hidden><i class="ph-bold ph-share-network" aria-hidden="true"></i><span>Share</span></button>
+          </div>
+          <p class="help" id="card-help">Write a name first. The card is a 1080 by 1920 picture, sized for stories.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Made in Busan by a Korean computer-science student. Runs in your browser; nothing you type is sent anywhere.</p>
+    <p>Hosted on <a href="https://embarko.ai" rel="noopener">Embarko</a>.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
